@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inlite Media Gaya — Marketing & Brand Elevation</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0a0a0f;
+    --cream: #f5f0e8;
+    --gold: #d4a850;
+    --gold-light: #f0c96a;
+    --rust: #c44b28;
+    --sage: #3a5c4a;
+    --muted: #7a7060;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.25s cubic-bezier(.25,.46,.45,.94), width 0.2s, height 0.2s;
+    transform: translate(-13px, -13px);
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 4rem;
+    z-index: 100;
+    mix-blend-mode: normal;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.12em;
+    color: var(--cream);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.3s, color 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 4rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, #1a0f00 0%, #0a0a0f 60%);
+  }
+
+  /* 3D rotating cube */
+  .scene-3d {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 340px; height: 340px;
+    perspective: 800px;
+  }
+  .cube-wrapper {
+    width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    animation: cubeRotate 14s linear infinite;
+  }
+  @keyframes cubeRotate {
+    0%   { transform: rotateX(15deg) rotateY(0deg); }
+    100% { transform: rotateX(15deg) rotateY(360deg); }
+  }
+  .cube-face {
+    position: absolute;
+    width: 200px; height: 200px;
+    left: 70px; top: 70px;
+    border: 1px solid rgba(212,168,80,0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.15em;
+    backface-visibility: visible;
+  }
+  .face-front  { transform: translateZ(100px); background: rgba(196,75,40,0.12); color: var(--gold); }
+  .face-back   { transform: rotateY(180deg) translateZ(100px); background: rgba(58,92,74,0.12); color: #7fc99a; }
+  .face-right  { transform: rotateY(90deg) translateZ(100px); background: rgba(212,168,80,0.08); color: var(--cream); }
+  .face-left   { transform: rotateY(-90deg) translateZ(100px); background: rgba(212,168,80,0.08); color: var(--cream); }
+  .face-top    { transform: rotateX(90deg) translateZ(100px); background: rgba(196,75,40,0.06); }
+  .face-bottom { transform: rotateX(-90deg) translateZ(100px); background: rgba(58,92,74,0.06); }
+
+  /* floating orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.18;
+    pointer-events: none;
+  }
+  .orb-1 { width: 500px; height: 500px; background: #c44b28; right: -100px; top: -100px; animation: drift1 10s ease-in-out infinite alternate; }
+  .orb-2 { width: 350px; height: 350px; background: #d4a850; left: 10%; bottom: 0; animation: drift2 13s ease-in-out infinite alternate; }
+  @keyframes drift1 { to { transform: translate(-40px, 60px); } }
+  @keyframes drift2 { to { transform: translate(30px, -50px); } }
+
+  .hero-content { position: relative; z-index: 2; max-width: 640px; }
+
+  .hero-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.8rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4.5rem, 9vw, 8.5rem);
+    line-height: 0.92;
+    letter-spacing: 0.03em;
+    margin-bottom: 2rem;
+  }
+  .hero-title .accent { color: var(--gold); display: block; }
+  .hero-title .rust-txt { color: var(--rust); }
+
+  .hero-sub {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: rgba(245,240,232,0.55);
+    max-width: 420px;
+    margin-bottom: 3rem;
+  }
+
+  .btn-group { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    cursor: none;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-ghost {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(245,240,232,0.25);
+    cursor: none;
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 3rem; left: 4rem;
+    display: flex; gap: 4rem;
+    z-index: 2;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    line-height: 1;
+    color: var(--cream);
+  }
+  .stat-num span { color: var(--gold); }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    margin-top: 0.3rem;
+  }
+
+  /* MARQUEE */
+  .marquee-strip {
+    background: var(--gold);
+    overflow: hidden;
+    padding: 0.9rem 0;
+  }
+  .marquee-track {
+    display: flex;
+    animation: marqueeScroll 20s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+  .marquee-track span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+    padding: 0 2.5rem;
+  }
+  .marquee-track .sep { color: rgba(10,10,15,0.35); }
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* SECTION BASE */
+  section { padding: 8rem 4rem; }
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 50px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ABOUT */
+  #about { background: #0d0d14; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+    height: 480px;
+  }
+  .about-card {
+    position: absolute;
+    border: 1px solid rgba(212,168,80,0.2);
+    background: rgba(212,168,80,0.04);
+    padding: 2.5rem;
+  }
+  .about-card-main {
+    width: 320px; height: 320px;
+    top: 0; left: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .about-card-main::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .about-card-accent {
+    width: 200px;
+    bottom: 0; right: 0;
+    background: rgba(196,75,40,0.08);
+    border-color: rgba(196,75,40,0.3);
+    padding: 1.5rem;
+  }
+  .about-card-accent::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--rust), transparent);
+  }
+  .big-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem;
+    line-height: 1;
+    color: rgba(212,168,80,0.15);
+    margin-bottom: 0.5rem;
+  }
+  .card-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .card-text { font-size: 0.9rem; color: rgba(245,240,232,0.5); line-height: 1.6; }
+
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: rgba(245,240,232,0.6);
+    margin-bottom: 1.5rem;
+  }
+  .about-text p strong { color: var(--cream); font-weight: 400; }
+
+  /* SERVICES */
+  #services { background: var(--ink); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    margin-top: 4rem;
+    background: rgba(212,168,80,0.1);
+  }
+  .service-card {
+    background: var(--ink);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: transparent;
+    transition: background 0.4s;
+  }
+  .service-card:hover { background: rgba(212,168,80,0.04); }
+  .service-card:hover::before { background: linear-gradient(90deg, var(--gold), transparent); }
+
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: rgba(212,168,80,0.3);
+    margin-bottom: 2rem;
+  }
+  .service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+  .service-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+  .service-desc {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: rgba(245,240,232,0.45);
+  }
+  .service-arrow {
+    position: absolute;
+    bottom: 2.5rem; right: 2.5rem;
+    font-size: 1.4rem;
+    color: var(--gold);
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .service-card:hover .service-arrow { opacity: 1; transform: translate(4px, -4px); }
+
+  /* PROJECTS */
+  #projects { background: #0d0d14; }
+  .projects-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1.5rem;
+  }
+  .project-card {
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  .project-card:first-child { grid-row: span 2; }
+
+  .project-inner {
+    height: 100%;
+    min-height: 280px;
+    background: #13131a;
+    border: 1px solid rgba(212,168,80,0.1);
+    padding: 2.5rem;
+    position: relative;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    transition: border-color 0.4s;
+    overflow: hidden;
+  }
+  .project-card:first-child .project-inner { min-height: 580px; }
+  .project-card:hover .project-inner { border-color: rgba(212,168,80,0.35); }
+
+  .project-bg-num {
+    position: absolute;
+    top: -1rem; right: 1rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 9rem;
+    line-height: 1;
+    color: rgba(212,168,80,0.05);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .project-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.8rem;
+    background: rgba(196,75,40,0.12);
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+  }
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--cream);
+    margin-bottom: 0.7rem;
+    line-height: 1.2;
+  }
+  .project-card:first-child .project-name { font-size: 2rem; }
+  .project-desc { font-size: 0.85rem; color: rgba(245,240,232,0.4); line-height: 1.6; }
+
+  .project-result {
+    margin-top: 1.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  /* PROCESS */
+  #process { background: var(--ink); }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 2rem; left: 2rem; right: 2rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+    opacity: 0.25;
+  }
+  .step {
+    padding: 2rem 2rem 2.5rem;
+    border-right: 1px solid rgba(212,168,80,0.1);
+  }
+  .step:last-child { border-right: none; }
+  .step-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: var(--ink);
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+  .step-dot::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    color: rgba(212,168,80,0.4);
+    margin-bottom: 0.8rem;
+  }
+  .step-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.8rem;
+  }
+  .step-desc { font-size: 0.85rem; color: rgba(245,240,232,0.4); line-height: 1.65; }
+
+  /* TESTIMONIALS */
+  #testimonials { background: #0d0d14; }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+  .testimonial-card {
+    background: var(--ink);
+    border: 1px solid rgba(212,168,80,0.1);
+    padding: 2.5rem;
+    position: relative;
+    transition: border-color 0.4s;
+  }
+  .testimonial-card:hover { border-color: rgba(212,168,80,0.3); }
+  .quote-mark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    line-height: 0.7;
+    color: var(--gold);
+    opacity: 0.2;
+    margin-bottom: 1rem;
+  }
+  .testimonial-text {
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.6);
+    font-style: italic;
+    margin-bottom: 2rem;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: rgba(212,168,80,0.15);
+    border: 1px solid rgba(212,168,80,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .author-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--cream);
+  }
+  .author-role { font-size: 0.75rem; color: rgba(245,240,232,0.35); margin-top: 0.2rem; }
+
+  /* CTA */
+  #contact {
+    background: var(--ink);
+    text-align: center;
+    padding: 10rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(196,75,40,0.12) 0%, transparent 70%);
+  }
+  .cta-eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+  }
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 7.5rem);
+    line-height: 0.92;
+    max-width: 800px;
+    margin: 0 auto 3rem;
+  }
+  .cta-title .line-2 { color: var(--gold); }
+  .cta-sub {
+    font-size: 1rem;
+    color: rgba(245,240,232,0.45);
+    max-width: 420px;
+    margin: 0 auto 3.5rem;
+    line-height: 1.75;
+  }
+  .contact-links {
+    display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+    margin-top: 4rem;
+    padding-top: 4rem;
+    border-top: 1px solid rgba(212,168,80,0.1);
+  }
+  .contact-item {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.35);
+    letter-spacing: 0.05em;
+  }
+  .contact-item span { color: var(--gold); display: block; font-family: 'Syne', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.4rem; }
+
+  /* FOOTER */
+  footer {
+    background: #080810;
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(212,168,80,0.08);
+  }
+  footer .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.4);
+  }
+  footer .logo span { color: var(--gold); }
+  footer .copy { font-size: 0.75rem; color: rgba(245,240,232,0.2); letter-spacing: 0.05em; }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero { padding: 0 1.5rem; }
+    .hero-stats { left: 1.5rem; gap: 2.5rem; }
+    .about-grid, .projects-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; gap: 1px; }
+    .process-steps, .testimonials-grid { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .scene-3d { display: none; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="https://cdn.corenexis.com/files/c/4418985720.jpg" class="nav-logo">Inlite <span>Media</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Based in Gaya, Bihar</div>
+    <h1 class="hero-title">
+      We Build<br>
+      <span class="accent">Brands</span>
+      That<br>
+      <span class="rust-txt">Dominate</span>
+    </h1>
+    <p class="hero-sub">Marketing firepower for small businesses in Gaya and beyond. Strategy, identity, and growth — all under one roof.</p>
+    <div class="btn-group">
+      <a href="#projects" class="btn-primary">See Our Work</a>
+      <a href="#contact" class="btn-ghost">Start a Project</a>
+    </div>
+  </div>
+
+  <!-- 3D Cube -->
+  <div class="scene-3d">
+    <div class="cube-wrapper">
+      <div class="cube-face face-front">BRAND</div>
+      <div class="cube-face face-back">GROW</div>
+      <div class="cube-face face-right">SOCIAL</div>
+      <div class="cube-face face-left">REACH</div>
+      <div class="cube-face face-top"></div>
+      <div class="cube-face face-bottom"></div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">80<span>+</span></div>
+      <div class="stat-label">Brands Boosted</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5<span>×</span></div>
+      <div class="stat-label">Avg. Growth</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4<span>yr</span></div>
+      <div class="stat-label">In Gaya</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>Brand Identity</span><span class="sep">✦</span>
+    <span>Social Media Marketing</span><span class="sep">✦</span>
+    <span>Local SEO</span><span class="sep">✦</span>
+    <span>Print & Packaging</span><span class="sep">✦</span>
+    <span>Digital Ads</span><span class="sep">✦</span>
+    <span>Video Production</span><span class="sep">✦</span>
+    <span>Brand Identity</span><span class="sep">✦</span>
+    <span>Social Media Marketing</span><span class="sep">✦</span>
+    <span>Local SEO</span><span class="sep">✦</span>
+    <span>Print & Packaging</span><span class="sep">✦</span>
+    <span>Digital Ads</span><span class="sep">✦</span>
+    <span>Video Production</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-card about-card-main">
+        <div class="big-num">04</div>
+        <div class="card-label">Years of Excellence</div>
+        <div class="card-text">Rooted in Gaya, wired to the world. We understand local markets like nobody else.</div>
+      </div>
+      <div class="about-card about-card-accent">
+        <div class="card-label" style="color:#c44b28;">Impact</div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:2.2rem; color:var(--cream); line-height:1;">3.2M<br><span style="font-size:1rem; color:rgba(245,240,232,0.4); letter-spacing:0.1em;">Impressions</span></div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-label">About Us</div>
+      <h2 class="section-title">The Gaya Brand Builders</h2>
+      <p>Inlite Media was born from a simple belief: <strong>small businesses in Gaya deserve world-class marketing.</strong> We bridge the gap between local ambition and global-standard execution.</p>
+      <p>From street-side shops to emerging startups, we've helped <strong>80+ local brands</strong> find their voice, grow their audience, and compete with confidence.</p>
+      <a href="#services" class="btn-ghost" style="margin-top:1rem;">What We Do</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label reveal">Services</div>
+  <h2 class="section-title reveal">Everything Your<br>Brand Needs</h2>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <span class="service-icon">🎯</span>
+      <div class="service-name">Brand Strategy & Identity</div>
+      <div class="service-desc">Logo, color palette, typography, brand voice — the full identity system that makes your business unforgettable.</div>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <span class="service-icon">📱</span>
+      <div class="service-name">Social Media Marketing</div>
+      <div class="service-desc">Content calendars, reels, posts, and paid campaigns — your brand active and growing every day on Instagram, Facebook & YouTube.</div>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <span class="service-icon">🔍</span>
+      <div class="service-name">Local SEO & Google Ads</div>
+      <div class="service-desc">Rank first on Google for Gaya searches. Capture customers actively looking for exactly what you offer, right now.</div>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <span class="service-icon">🎬</span>
+      <div class="service-name">Video & Photography</div>
+      <div class="service-desc">Product shoots, brand films, testimonial videos — visual content that converts browsers into buyers.</div>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <span class="service-icon">🖨️</span>
+      <div class="service-name">Print & Packaging Design</div>
+      <div class="service-desc">Banners, brochures, menus, packaging — beautiful print materials that make your brand tangible and trusted.</div>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <span class="service-icon">🌐</span>
+      <div class="service-name">Website & E-Commerce</div>
+      <div class="service-desc">Fast, mobile-first websites and online stores that work for you 24/7, turning visitors into loyal customers.</div>
+      <div class="service-arrow">↗</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-header reveal">
+    <div>
+      <div class="section-label">Selected Work</div>
+      <h2 class="section-title">Real Results,<br>Real Brands</h2>
+    </div>
+    <a href="#contact" class="btn-ghost" style="white-space:nowrap;">See All Projects</a>
+  </div>
+  <div class="projects-grid reveal">
+    <div class="project-card">
+      <div class="project-inner" style="background: linear-gradient(160deg, #13131a 60%, rgba(196,75,40,0.08));">
+        <div class="project-bg-num">01</div>
+        <div class="project-tag">Restaurant & Food</div>
+        <div class="project-name">Ganga Dhaba — Brand Relaunch</div>
+        <div class="project-desc">Full brand overhaul for a traditional Bihari dhaba. New identity, menu redesign, Instagram presence, and Google listing optimisation.</div>
+        <div class="project-result">+340% Footfall</div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-inner">
+        <div class="project-bg-num">02</div>
+        <div class="project-tag">Retail</div>
+        <div class="project-name">Surya Sarees — Social Launch</div>
+        <div class="project-desc">Social media campaign strategy, reel production, and influencer outreach for a local saree boutique.</div>
+        <div class="project-result">12K Followers in 60 Days</div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-inner" style="background: linear-gradient(160deg, #13131a 60%, rgba(58,92,74,0.08));">
+        <div class="project-bg-num">03</div>
+        <div class="project-tag">Healthcare</div>
+        <div class="project-name">Healing Touch Clinic</div>
+        <div class="project-desc">Website, Google Ads, and local SEO campaign bringing in consistent patient bookings every month.</div>
+        <div class="project-result">5× Appointment Bookings</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label reveal">How We Work</div>
+  <h2 class="section-title reveal">Simple Process,<br>Powerful Results</h2>
+  <div class="process-steps reveal">
+    <div class="step">
+      <div class="step-dot"></div>
+      <div class="step-num">Step 01</div>
+      <div class="step-name">Discovery</div>
+      <div class="step-desc">We learn your business, your goals, and your customers inside-out with a deep-dive consultation.</div>
+    </div>
+    <div class="step">
+      <div class="step-dot"></div>
+      <div class="step-num">Step 02</div>
+      <div class="step-name">Strategy</div>
+      <div class="step-desc">A tailored marketing roadmap with clear milestones, budgets, and expected outcomes specific to your market.</div>
+    </div>
+    <div class="step">
+      <div class="step-dot"></div>
+      <div class="step-num">Step 03</div>
+      <div class="step-name">Execution</div>
+      <div class="step-desc">Our team gets to work — design, content, ads, and campaigns launched with precision and speed.</div>
+    </div>
+    <div class="step">
+      <div class="step-dot"></div>
+      <div class="step-num">Step 04</div>
+      <div class="step-name">Growth</div>
+      <div class="step-desc">Monthly reporting, A/B testing, and ongoing optimization to keep scaling your brand every quarter.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label reveal">Testimonials</div>
+  <h2 class="section-title reveal">Our Clients Speak</h2>
+  <div class="testimonials-grid reveal">
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="testimonial-text">Inlite Media completely transformed how people see my shop. After the rebrand and Instagram campaign, I had customers coming from across Gaya just because they saw our reels. Unbelievable results.</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">RK</div>
+        <div>
+          <div class="author-name">Ramesh Kumar</div>
+          <div class="author-role">Owner, Surya Sarees — Gaya</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="testimonial-text">Within two months of working with Inlite Media, my clinic's Google ranking jumped to position one for Gaya. New patients started calling us every single day. Truly the best investment I made.</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">DS</div>
+        <div>
+          <div class="author-name">Dr. Deepika Sharma</div>
+          <div class="author-role">Healing Touch Clinic — Gaya</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="testimonial-text">They understood our budget and gave us a plan that actually worked. Our dhaba now looks like a premium restaurant. Every rupee we spent returned ten times over.</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">MV</div>
+        <div>
+          <div class="author-name">Mohan Verma</div>
+          <div class="author-role">Ganga Dhaba — Gaya</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section id="contact">
+  <p class="cta-eyebrow reveal">Ready to grow?</p>
+  <h2 class="cta-title reveal">
+    Let's Build<br>
+    <span class="line-2">Your Brand</span><br>
+    Together
+  </h2>
+  <p class="cta-sub reveal">Talk to us today. Free consultation, zero pressure — just honest advice for your business.</p>
+  <div class="reveal">
+    <a href="tel:+919097348720" class="btn-primary" style="font-size:0.85rem; padding:1.1rem 3rem;">Book Free Consultation</a>
+  </div>
+  <div class="contact-links reveal">
+    <div class="contact-item"><span>Phone</span>+91 9296977001</div>
+    <div class="contact-item"><span>Email</span> Hello@inlitemedia.in</div>
+    <div class="contact-item"><span>Location</span>Gaya, Bihar — 823001</div>
+    <div class="contact-item"><span>Hours</span>Mon–Sat, 9am–7pm</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Inlite <span>Media</span> <span style="font-size:0.8rem; letter-spacing:0.05em;">Gaya</span></div>
+  <div class="copy">© 2025 Inlite Media Gaya. All rights reserved.</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+  });
+  function animateRing() {
+    rx += (mx - rx - 18) * 0.15;
+    ry += (my - ry - 18) * 0.15;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Hover effects
+  document.querySelectorAll('a, button, .service-card, .project-card, .testimonial-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform += ' scale(1.8)';
+      ring.style.width = '50px'; ring.style.height = '50px';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '36px'; ring.style.height = '36px';
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
